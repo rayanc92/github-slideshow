@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: #FAF7F2; --card: #FFFFFF; --ink: #1A1A1A; --gold: #C08A3E; }
+.dark { --bg: #121110; --card: #1E1B18; --ink: #F5F0E8; --gold: #D9A45B; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: Manrope, Inter, sans-serif; }
+.font-serif { font-family: Fraunces, "Playfair Display", serif; }
+[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", Manrope, sans-serif; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -1,4 +1,4 @@
-_site/
-.sass-cache/
-.jekyll-metadata
-.bundle
+node_modules
+.next
+.env*.local
+.DS_Store

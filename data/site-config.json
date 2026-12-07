@@ -1,0 +1,35 @@
+{
+  "brand": "Istikbal Maroc",
+  "tagline": "L'art de vivre turc, l'exigence marocaine",
+  "description": "Master-franchise Istikbal Maroc — leader turc du meuble depuis 1957. Salons, chambres, tables et rangements premium à Agadir, Casablanca et dans tout le Royaume.",
+  "phone": "+212 619 225 225",
+  "whatsapp": "https://wa.me/212619225225",
+  "email": "service.client@istikbal.co.ma",
+  "siteUrl": "https://istikbal.co.ma",
+  "currency": "MAD",
+  "locale": "fr-MA",
+  "hours": "09:30 – 21:00 · 7j/7",
+  "deliveryNote": "Livraison & Montage : nos chauffeurs-livreurs assurent la livraison dans tout le Royaume selon barème en magasin. Emport possible. Montage par monteurs spécialisés Istikbal conseillé pour garantir la garantie.",
+  "paymentNote": "Paiement à la livraison (COD), CMI 3D Secure (démo) ou WhatsApp Checkout. Aucune carte bancaire stockée.",
+  "socials": {
+    "facebook": "https://facebook.com/istikbalmaroc",
+    "instagram": "https://instagram.com/istikbalmaroc",
+    "tiktok": "https://tiktok.com/@istikbalmaroc",
+    "youtube": "https://youtube.com/@istikbalmaroc"
+  },
+  "categories": [
+    { "id": "salons", "label": "Salons", "labelAr": "صالونات", "labelEn": "Living Rooms" },
+    { "id": "chambres", "label": "Chambres à coucher", "labelAr": "غرف نوم", "labelEn": "Bedrooms" },
+    { "id": "tables", "label": "Tables & Chaises", "labelAr": "طاولات وكراسي", "labelEn": "Dining" },
+    { "id": "rangement", "label": "Rangement", "labelAr": "تخزين", "labelEn": "Storage" },
+    { "id": "matelas", "label": "Matelas & Literie", "labelAr": "مراتب", "labelEn": "Mattresses" },
+    { "id": "deco", "label": "Décoration", "labelAr": "ديكور", "labelEn": "Decor" }
+  ],
+  "hero": {
+    "title": "L'art de vivre turc,",
+    "titleAccent": "l'exigence marocaine.",
+    "subtitle": "Leader turc du meuble depuis 1957 — 50+ ans d'expertise, des salons d'exception livrés et montés partout au Maroc.",
+    "ctaPrimary": "Découvrir la collection",
+    "ctaSecondary": "Prendre rendez-vous"
+  }
+}

@@ -1,0 +1,17 @@
+[
+  { "id": "agadir-founty", "city": "Agadir", "name": "Agadir Founty", "address": "Centre Commercial Marjane Founty, Avenue Mohammed V, Agadir 80000", "phone": "+212 528 280 573", "hours": "09:30 – 21:00 · 7j/7", "flagship": true },
+  { "id": "agadir-tassila", "city": "Agadir", "name": "Agadir Tassila", "address": "Z.I Tassila LOT N°37 R.P N°40 Dcheira El Jihadia N1, Agadir 80352", "phone": "+212 528 836 225", "hours": "09:30 – 21:00 · 7j/7", "flagship": true },
+  { "id": "casa-ghandi", "city": "Casablanca", "name": "Casablanca Ghandi", "address": "227 Boulevard Ghandi, Casablanca 20380", "phone": "+212 522 986 992", "hours": "09:30 – 21:00 · 7j/7", "flagship": true },
+  { "id": "casa-addorra", "city": "Casablanca", "name": "Casablanca Addorra", "address": "Boulevard Mohamed Jamal Addorra, Casablanca 20250", "phone": "+212 522 663 591", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "rabat", "city": "Rabat", "name": "Rabat", "address": "469 Avenue Mohammed V, Rabat 10800", "phone": "+212 530 707 041", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "marrakech", "city": "Marrakech", "name": "Marrakech", "address": "Angle Route de Casa, Boulevard Allal El Fassi, Marjane Square, Marrakech 40000", "phone": "+212 524 000 000", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "tanger", "city": "Tanger", "name": "Tanger Al Amine", "address": "Avenue Moulay Ismail, Residence Al Amine, Tanger 90026", "phone": "+212 539 945 451", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "fes", "city": "Fès", "name": "Fès", "address": "Route Principale Fès Meknès, Marjane, Fès 30000", "phone": "+212 535 702 970", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "mohammedia", "city": "Mohammedia", "name": "Mohammedia", "address": "Marjane, Boulevard Mohammed 6, Mohammedia 20800", "phone": "+212 523 303 180", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "el-jadida", "city": "El Jadida", "name": "El Jadida", "address": "Centre commercial Acima, Avenue Ben Badis, El Jadida 24030", "phone": "+212 521 454 520", "hours": "09:30 – 21:30 · 7j/7", "flagship": false },
+  { "id": "kenitra", "city": "Kénitra", "name": "Kénitra VH", "address": "RCE AL AMAL, Avenue Moulay Abdelaziz, Kénitra 14500", "phone": "+212 530 485 485", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "bouskoura", "city": "Casablanca", "name": "Bouskoura", "address": "Route de Bouskoura, Casablanca 20150", "phone": "+212 520 066 383", "hours": "09:00 – 21:00 · 7j/7", "flagship": false },
+  { "id": "dar-bouazza", "city": "Casablanca", "name": "Dar Bouazza", "address": "Sela Plaza, Route d'Azemmour RP320 km15, Ouled Azzouz, Casablanca 27223", "phone": "+212 522 264 309", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "sale", "city": "Salé", "name": "Salé", "address": "9 Marina Bouregreg, Avenue de Fès, Salé 11000", "phone": "+212 530 418 888", "hours": "09:30 – 21:00 · 7j/7", "flagship": false },
+  { "id": "meknes", "city": "Meknès", "name": "Meknès", "address": "Marjane Meknès, Route Agourai, Aït Oulal, Meknès 50070", "phone": "+212 535 000 000", "hours": "09:30 – 21:00 · 7j/7", "flagship": false }
+]
