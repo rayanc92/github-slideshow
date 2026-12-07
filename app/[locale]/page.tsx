@@ -1,165 +1,40 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Truck, ShieldCheck, Banknote, MessageCircle, MapPin, Star } from "lucide-react";
-import { products, stores, blog, config, formatMAD } from "@/lib/data";
+import { ArrowUpRight, ArrowRight, Truck, Wrench, ShieldCheck, MessageCircle } from "lucide-react";
+import { products, stores, blog, config } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import type { Locale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return {
-    title: "Istikbal Maroc — Meubles Turcs Premium | Agadir & Casablanca",
-    description: config.description,
-    alternates: { canonical: `/${locale}`, languages: { "fr-MA": "/fr", "ar-MA": "/ar", en: "/en" } },
-  };
+  return { title: "Istikbal Maroc — Votre maison, votre style.", description: config.description, alternates: { canonical: `/${locale}`, languages: { "fr-MA": "/fr", "ar-MA": "/ar", en: "/en" } } };
 }
-
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const loc = (locale as Locale) || "fr";
-  const featured = products.filter((p) => p.featured).slice(0, 8);
-  const promos = products.filter((p) => p.oldPrice).slice(0, 4);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FurnitureStore",
-    name: "Istikbal Maroc",
-    url: "https://istikbal.co.ma",
-    telephone: config.phone,
-    email: config.email,
-    address: { "@type": "PostalAddress", addressLocality: "Agadir", addressCountry: "MA" },
-    openingHours: "Mo-Su 09:30-21:00",
-  };
-  return (
-    <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {/* HERO */}
-      <section className="max-w-7xl mx-auto px-4 pt-6 md:pt-10">
-        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
-          <div className="bg-ink dark:bg-night2 text-cream rounded-[2rem] p-8 md:p-12 flex flex-col justify-center">
-            <p className="text-goldlight text-xs font-extrabold tracking-[0.2em] uppercase">Leader turc depuis 1957 · 15 magasins</p>
-            <h1 className="font-serif text-4xl md:text-6xl font-bold leading-[1.05] mt-4">
-              {config.hero.title} <span className="text-goldlight italic">{config.hero.titleAccent}</span>
-            </h1>
-            <p className="text-taupe mt-4 text-base md:text-lg leading-relaxed">{config.hero.subtitle}</p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Link href={`/${loc}/shop`} className="bg-gold text-white font-bold px-6 py-3.5 rounded-full flex items-center gap-2 hover:bg-goldlight transition">
-                {config.hero.ctaPrimary} <ArrowRight size={16} />
-              </Link>
-              <Link href={`/${loc}/rendez-vous`} className="border border-stone-600 font-bold px-6 py-3.5 rounded-full hover:border-goldlight transition">
-                {config.hero.ctaSecondary}
-              </Link>
-            </div>
-            <div className="flex items-center gap-2 mt-8 text-sm text-taupe">
-              <span className="flex text-goldlight">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
-              4,8/5 · +2 400 avis clients vérifiés au Maroc
-            </div>
-          </div>
-          <div className="relative rounded-[2rem] overflow-hidden min-h-[320px] md:min-h-[480px]">
-            <Image src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80" alt="Salon Istikbal Maroc" fill className="object-cover" priority />
-            <div className="absolute bottom-4 start-4 end-4 bg-white/95 dark:bg-night2/95 backdrop-blur rounded-2xl p-4 flex items-center justify-between">
-              <div>
-                <p className="font-serif font-bold">MARY Bleu — Best-seller</p>
-                <p className="text-sm"><span className="font-extrabold">{formatMAD(29990)}</span> <span className="line-through text-stone-400">{formatMAD(38990)}</span> <span className="text-brick font-bold">-23%</span></p>
-              </div>
-              <Link href={`/${loc}/produit/mary-salon-bleu`} className="bg-ink dark:bg-parchment dark:text-ink text-cream text-sm font-bold px-4 py-2.5 rounded-full">Voir</Link>
-            </div>
-          </div>
-        </div>
-        {/* TRUST BAR */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
-          {[
-            { icon: Truck, title: "Livraison & Montage", sub: "Partout au Maroc" },
-            { icon: ShieldCheck, title: "Garantie 5–10 ans", sub: "Structure & matelas" },
-            { icon: Banknote, title: "Paiement COD", sub: "À la livraison" },
-            { icon: MessageCircle, title: "WhatsApp 7j/7", sub: config.phone },
-          ].map((b) => (
-            <div key={b.title} className="bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl p-4 flex items-center gap-3">
-              <b.icon className="text-gold shrink-0" size={22} />
-              <div><p className="font-bold text-sm">{b.title}</p><p className="text-xs text-stone-500 dark:text-taupe">{b.sub}</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CATEGORIES */}
-      <section className="max-w-7xl mx-auto px-4 mt-12">
-        <div className="flex items-end justify-between">
-          <h2 className="font-serif text-3xl font-bold">Nos univers</h2>
-          <Link href={`/${loc}/shop`} className="text-sm font-bold text-gold flex items-center gap-1">Tout voir <ArrowRight size={14} /></Link>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-5">
-          {config.categories.map((c) => (
-            <Link key={c.id} href={`/${loc}/shop?cat=${c.id}`} className="bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 text-center hover:border-gold transition">
-              <p className="font-serif font-bold">{c.label}</p>
-              <p className="text-xs text-stone-500 dark:text-taupe mt-1">{products.filter((p) => p.category === c.id).length} produits</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURED */}
-      <section className="max-w-7xl mx-auto px-4 mt-12">
-        <h2 className="font-serif text-3xl font-bold">Sélection du moment</h2>
-        <p className="text-sm text-stone-500 dark:text-taupe mt-1">Nos best-sellers vérifiés sur istikbal.co.ma — prix TTC, stocks en direct.</p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
-          {featured.map((p) => <ProductCard key={p.slug} p={p} locale={loc} />)}
-        </div>
-      </section>
-
-      {/* PROMOS */}
-      <section className="max-w-7xl mx-auto px-4 mt-12">
-        <div className="bg-gradient-to-r from-[#2E2A26] to-[#1A1A1A] dark:from-night2 dark:to-night text-cream rounded-[2rem] p-6 md:p-10">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-goldlight text-xs font-extrabold tracking-widest uppercase">Jusqu'à -46%</p>
-              <h2 className="font-serif text-3xl font-bold mt-1">Promotions du moment</h2>
-            </div>
-            <Link href={`/${loc}/shop?promo=1`} className="bg-gold text-white font-bold px-5 py-2.5 rounded-full text-sm">Toutes les promos</Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            {promos.map((p) => <ProductCard key={p.slug} p={p} locale={loc} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* STORES */}
-      <section className="max-w-7xl mx-auto px-4 mt-12">
-        <div className="flex items-end justify-between">
-          <h2 className="font-serif text-3xl font-bold">Nos magasins</h2>
-          <Link href={`/${loc}/rendez-vous`} className="text-sm font-bold text-gold">Prendre rendez-vous</Link>
-        </div>
-        <div className="grid md:grid-cols-3 gap-4 mt-5">
-          {stores.filter((s) => s.flagship).map((s) => (
-            <div key={s.id} className="bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl p-5">
-              <p className="font-serif font-bold text-lg flex items-center gap-2"><MapPin size={16} className="text-gold" /> {s.name}</p>
-              <p className="text-sm text-stone-500 dark:text-taupe mt-2">{s.address}</p>
-              <p className="text-sm font-bold mt-2">{s.phone}</p>
-              <p className="text-xs text-stone-500 dark:text-taupe">{s.hours}</p>
-            </div>
-          ))}
-        </div>
-        <p className="text-center text-sm text-stone-500 dark:text-taupe mt-4">+ 12 magasins : Casablanca Addorra, Rabat, Marrakech, Tanger, Fès, Mohammedia, El Jadida, Kénitra, Bouskoura, Dar Bouazza, Salé, Meknès</p>
-      </section>
-
-      {/* BLOG */}
-      <section className="max-w-7xl mx-auto px-4 mt-12">
-        <div className="flex items-end justify-between">
-          <h2 className="font-serif text-3xl font-bold">Le journal Istikbal</h2>
-          <Link href={`/${loc}/blog`} className="text-sm font-bold text-gold">Tous les articles</Link>
-        </div>
-        <div className="grid md:grid-cols-3 gap-4 mt-5">
-          {blog.slice(0, 3).map((a) => (
-            <Link key={a.slug} href={`/${loc}/blog/${a.slug}`} className="group bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden">
-              <div className="relative aspect-[16/9]"><Image src={a.image} alt={a.title} fill className="object-cover group-hover:scale-105 transition" /></div>
-              <div className="p-5">
-                <p className="text-xs text-stone-500 dark:text-taupe">{a.date} · {a.readTime}</p>
-                <p className="font-serif font-bold mt-1 leading-snug">{a.title}</p>
-                <p className="text-sm text-stone-500 dark:text-taupe mt-1 line-clamp-2">{a.excerpt}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+  const loc = locale as Locale;
+  const copy = loc === 'ar' ? {eyebrow:'فن العيش مع استقبال',title:'منزلك،',accent:'أسلوبك.',desc:'مساحات نحبها. أثاث يجمع بين الراحة والأناقة، لاختيار بيت يشبهك.',shop:'اكتشف المجموعة',visit:'زيارة معرض أكادير',universe:'لكل مساحة حكاية',selection:'مختاراتنا',journal:'أفكار وإلهام',all:'اكتشف المزيد'} : loc === 'en' ? {eyebrow:'THE ISTIKBAL ART OF LIVING',title:'Your home,',accent:'your style.',desc:'Spaces to love. Thoughtful furniture, inviting textures and a new perspective on everyday comfort.',shop:'Explore the collection',visit:'Visit our Agadir showroom',universe:'A world for every room',selection:'The considered edit',journal:'The living journal',all:'Discover more'} : {eyebrow:'L’ART DE VIVRE ISTIKBAL',title:'Votre maison,',accent:'votre style.',desc:'Des pièces à vivre. Des matières à aimer. Une autre idée du confort, pour un intérieur qui ne ressemble qu’à vous.',shop:'Découvrir la collection',visit:'Visiter le showroom d’Agadir',universe:'À chaque pièce, son univers',selection:'La sélection du moment',journal:'Le journal des beaux intérieurs',all:'Tout découvrir'};
+  const images = ['/images/living-room.webp','/images/living-detail.webp','/images/bedroom.webp','/images/dining.webp','/images/living-detail.webp','/images/bedroom.webp'];
+  return <div>
+    <section className="relative min-h-[650px] md:min-h-[720px] flex items-end overflow-hidden bg-stone2 text-white">
+      <Image src="/images/living-room.webp" alt="Inspiration : séjour aux matières naturelles et aux tons chaleureux" fill priority sizes="100vw" className="object-cover object-center" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/5" />
+      <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-14 pb-20 md:pb-24 pt-24">
+        <p className="eyebrow text-white/80">{copy.eyebrow}</p>
+        <h1 className="font-serif text-6xl md:text-8xl leading-[1.04] tracking-tight mt-6 max-w-3xl">{copy.title}<br/><span className="italic font-normal text-[#E4C59C]">{copy.accent}</span></h1>
+        <p className="text-white/85 max-w-md leading-relaxed mt-6 text-base md:text-lg">{copy.desc}</p>
+        <div className="flex flex-wrap gap-4 mt-9"><Link href={`/${loc}/shop`} className="bg-cream text-ink px-7 py-4 text-sm font-bold inline-flex items-center gap-5 hover:bg-white transition">{copy.shop}<ArrowUpRight size={18}/></Link><Link href={`/${loc}/rendez-vous`} className="border-b border-white/60 py-4 text-sm">{copy.visit}</Link></div>
+        <div className="mt-12 flex gap-7 text-[11px] uppercase tracking-widest text-white/75"><span>Depuis 1957</span><span>Conseil en magasin</span><span>Au Maroc</span></div>
+      </div>
+      <p className="absolute bottom-4 end-6 text-[10px] text-white/70">Photographie d’ambiance · non contractuelle</p>
+    </section>
+    <div className="border-b border-stone-200 dark:border-stone-800"><div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-6 py-7">{[{icon:Truck,t:'Livraison au Maroc',s:'Barème en magasin'},{icon:Wrench,t:'Montage spécialisé',s:'Un accompagnement sur mesure'},{icon:ShieldCheck,t:'Paiement à la livraison',s:'CMI disponible en démonstration'},{icon:MessageCircle,t:'À votre écoute',s:config.phone}].map(x=><div key={x.t} className="flex gap-3 items-center"><x.icon size={22} strokeWidth={1.2} className="text-gold shrink-0"/><div><p className="text-xs font-bold">{x.t}</p><p className="text-[11px] text-stone-500 mt-1">{x.s}</p></div></div>)}</div></div>
+    <section className="editorial-section"><p className="eyebrow">LES COLLECTIONS</p><div className="section-heading"><h2>{copy.universe}</h2><Link href={`/${loc}/shop`}>{copy.all} <ArrowUpRight size={16}/></Link></div>
+      <div className="flex gap-5 overflow-x-auto pb-4 snap-x mt-8">{config.categories.map((c,i)=><Link href={`/${loc}/shop?cat=${c.id}`} key={c.id} className="group min-w-[200px] md:min-w-0 md:flex-1 snap-start"><div className="relative aspect-[3/4] overflow-hidden bg-stone-200"><Image src={images[i % images.length]} alt="Photographie d’ambiance" fill sizes="(max-width:768px) 200px, 17vw" className="object-cover group-hover:scale-105 transition duration-700"/></div><div className="flex justify-between items-center mt-4"><h3 className="font-serif text-lg">{loc==='ar'?c.labelAr:loc==='en'?c.labelEn:c.label}</h3><ArrowUpRight size={15}/></div></Link>)}</div>
+    </section>
+    <section className="editorial-section !pt-4"><p className="eyebrow">DES PIÈCES QUI FONT LA DIFFÉRENCE</p><div className="section-heading"><h2>{copy.selection}</h2><Link href={`/${loc}/shop`}>{copy.all}<ArrowUpRight size={16}/></Link></div><p className="text-xs text-stone-500 mt-4">Catalogue de présentation · tarifs et disponibilités à confirmer en magasin · photos d’ambiance</p><div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9 mt-8">{products.filter(p=>p.featured).slice(0,8).map(p=><ProductCard key={p.slug} p={p} locale={loc}/>)}</div></section>
+    <section className="grid md:grid-cols-2 bg-[#EAE3D8] dark:bg-night2"><div className="relative min-h-[380px] md:min-h-[580px]"><Image src="/images/bedroom.webp" alt="Inspiration chambre aux tons neutres" fill sizes="(max-width:768px) 100vw,50vw" className="object-cover"/></div><div className="p-8 md:p-20 flex flex-col justify-center"><p className="eyebrow">L’INTIMITÉ, RÉINVENTÉE</p><h2 className="font-serif text-4xl md:text-6xl leading-tight mt-6">L’art de se<br/><em>sentir chez soi.</em></h2><p className="mt-6 text-sm leading-7 text-stone-600 dark:text-taupe max-w-md">Du premier café aux soirées qui s’étirent, imaginez un intérieur qui accompagne votre quotidien. Découvrez nos chambres et composez votre espace de repos.</p><Link href={`/${loc}/shop?cat=chambres`} className="mt-8 inline-flex items-center gap-6 font-bold text-sm">Explorer les chambres<ArrowRight size={18}/></Link></div></section>
+    <section className="editorial-section"><p className="eyebrow">RENCONTRONS-NOUS</p><div className="section-heading"><h2>Le confort se découvre en vrai.</h2><Link href={`/${loc}/rendez-vous`}>Nos magasins<ArrowUpRight size={16}/></Link></div><div className="grid md:grid-cols-3 gap-8 mt-10">{stores.filter(s=>s.flagship).map((s,i)=><div key={s.id} className="border-t border-stone-300 dark:border-stone-700 pt-5"><span className="text-xs text-gold">0{i+1} / {s.city}</span><h3 className="font-serif text-2xl mt-4">{s.name}</h3><p className="text-sm text-stone-500 mt-3 min-h-12">{s.address}</p><a href={`tel:${s.phone.replace(/\s/g,'')}`} className="block text-sm mt-4">{s.phone}</a><Link className="inline-flex items-center gap-4 text-xs font-bold mt-6" href={`/${loc}/rendez-vous?store=${s.id}`}>Préparer ma visite<ArrowUpRight size={15}/></Link></div>)}</div></section>
+    <section className="editorial-section !pt-2"><p className="eyebrow">INSPIRATION & CONSEILS</p><div className="section-heading"><h2>{copy.journal}</h2><Link href={`/${loc}/blog`}>{copy.all}<ArrowUpRight size={16}/></Link></div><div className="grid md:grid-cols-3 gap-7 mt-8">{blog.slice(0,3).map(a=><Link key={a.slug} href={`/${loc}/blog/${a.slug}`} className="group"><div className="relative aspect-[4/3] overflow-hidden"><Image src={a.image} alt="Inspiration intérieure" fill sizes="(max-width:768px) 100vw,33vw" className="object-cover group-hover:scale-105 duration-700 transition"/></div><p className="eyebrow mt-5">LE JOURNAL · {a.readTime}</p><h3 className="font-serif text-2xl leading-snug mt-3">{a.title}</h3><span className="inline-flex items-center gap-3 mt-4 text-xs font-bold">Lire l’article<ArrowRight size={15}/></span></Link>)}</div></section>
+    <section className="bg-stone2 text-cream px-6 py-16 md:py-24 text-center"><p className="eyebrow text-goldlight">VOTRE PROCHAIN INTÉRIEUR COMMENCE ICI</p><h2 className="font-serif text-4xl md:text-6xl mt-5">Et si on en parlait ?</h2><p className="mt-5 text-sm text-taupe">Un projet, une envie, une question. Nos conseillers vous accompagnent.</p><a href={config.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-6 bg-cream text-ink px-8 py-4 text-sm font-bold mt-8">Échanger sur WhatsApp<ArrowUpRight size={18}/></a></section>
+  </div>;
 }

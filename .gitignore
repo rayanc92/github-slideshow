@@ -2,3 +2,11 @@ node_modules
 .next
 .env*.local
 .DS_Store
+
+*.tsbuildinfo
+
+.arena/
+image-search/
+test-results/
+playwright-report/
+.vercel/

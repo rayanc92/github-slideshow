@@ -2,55 +2,112 @@
   "welcome": {
     "text": "Bonjour ! Bienvenue chez Istikbal Maroc. Je suis votre conseiller meuble. Comment puis-je vous aider ?",
     "options": [
-      { "label": "Voir les salons", "next": "salons" },
-      { "label": "Chambres à coucher", "next": "chambres" },
-      { "label": "Promotions", "next": "promos" },
-      { "label": "Livraison & Montage", "next": "livraison" },
-      { "label": "Trouver un magasin", "next": "magasins" },
-      { "label": "Prendre rendez-vous", "next": "rdv" }
+      {
+        "label": "Voir les salons",
+        "next": "salons"
+      },
+      {
+        "label": "Chambres à coucher",
+        "next": "chambres"
+      },
+      {
+        "label": "Promotions",
+        "next": "promos"
+      },
+      {
+        "label": "Livraison & Montage",
+        "next": "livraison"
+      },
+      {
+        "label": "Trouver un magasin",
+        "next": "magasins"
+      },
+      {
+        "label": "Prendre rendez-vous",
+        "next": "rdv"
+      }
     ]
   },
   "salons": {
-    "text": "Nos salons best-sellers : MARY Bleu 29.990 MAD (-23%), BORNEO 3+2+1 32.900 MAD, BLOOM Corner 19.990 MAD, SHINE 42.990 MAD. Tous avec garantie 5 ans et livraison partout au Maroc.",
+    "text": "Découvrez les salons de notre sélection. Un conseiller vous aidera à confirmer le prix, les dimensions, les finitions et les disponibilités.",
     "options": [
-      { "label": "Voir la boutique Salons", "action": "goto:/shop?cat=salons" },
-      { "label": "Parler à un conseiller WhatsApp", "action": "whatsapp" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Voir la boutique Salons",
+        "action": "goto:/shop?cat=salons-deluxe"
+      },
+      {
+        "label": "Parler à un conseiller WhatsApp",
+        "action": "whatsapp"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   },
   "chambres": {
-    "text": "Chambre BORNEO complète (tête de lit + sommier Alfa 180×200) à 10.990 MAD — style bohème beige/chêne clair. Armoires dès 8.043 MAD (-30%).",
+    "text": "Découvrez les chambres et composez votre espace de repos. Les dimensions et compositions sont à confirmer en magasin.",
     "options": [
-      { "label": "Voir les chambres", "action": "goto:/shop?cat=chambres" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Voir les chambres",
+        "action": "goto:/shop?cat=chambres"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   },
   "promos": {
-    "text": "Promotions en cours : BLANCA -46% (24.493 MAD), MARY -23%, Armoires -20%/-30%, TALIA TV -20%, SERRA -20%. Stock limité — commandez avant épuisement.",
+    "text": "Retrouvez les références avec un prix promotionnel dans notre sélection. Tarifs à valider en magasin avant commande.",
     "options": [
-      { "label": "Voir toutes les promos", "action": "goto:/shop?promo=1" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Voir toutes les promos",
+        "action": "goto:/shop?promo=1"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   },
   "livraison": {
-    "text": "Livraison & Montage : nos chauffeurs-livreurs assurent la livraison dans tout le Royaume selon barème en magasin. Emport possible. Montage par monteurs spécialisés Istikbal conseillé pour garantir la garantie.",
+    "text": "Nos équipes de chauffeurs-livreurs sont à votre disposition. Renseignez-vous auprès de votre magasin : barème en magasin. Le montage par des monteurs spécialisés est conseillé.",
     "options": [
-      { "label": "Commander en COD", "action": "goto:/shop" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Commander en COD",
+        "action": "goto:/shop"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   },
   "magasins": {
-    "text": "15 magasins : Agadir Founty (+212 528 280 573), Agadir Tassila (+212 528 836 225), Casablanca Ghandi (+212 522 986 992), Rabat, Marrakech, Tanger, Fès, Mohammedia, El Jadida, Kénitra, Bouskoura, Dar Bouazza, Salé, Meknès. Ouverts 09:30–21:00, 7j/7.",
+    "text": "Choisissez votre magasin et consultez les coordonnées sur la page rendez-vous. Pour toute question, utilisez le bouton WhatsApp.",
     "options": [
-      { "label": "Voir tous les magasins", "action": "goto:/rendez-vous" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Voir tous les magasins",
+        "action": "goto:/rendez-vous"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   },
   "rdv": {
-    "text": "Parfait ! Prenez rendez-vous en magasin pour un conseil personnalisé et un café offert. Choisissez votre ville et créneau.",
+    "text": "Préparez votre visite en magasin. Votre demande sera enregistrée sur cet appareil ; envoyez-la ensuite sur WhatsApp pour obtenir la confirmation du magasin.",
     "options": [
-      { "label": "Prendre rendez-vous", "action": "goto:/rendez-vous" },
-      { "label": "Retour", "next": "welcome" }
+      {
+        "label": "Prendre rendez-vous",
+        "action": "goto:/rendez-vous"
+      },
+      {
+        "label": "Retour",
+        "next": "welcome"
+      }
     ]
   }
 }

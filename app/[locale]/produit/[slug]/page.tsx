@@ -1,3 +1,4 @@
+import ProductGallery from "@/components/ProductGallery";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,8 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     name: p.name,
     description: p.desc,
     image: p.image,
-    offers: { "@type": "Offer", priceCurrency: "MAD", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews },
+    offers: { "@type": "Offer", priceCurrency: "MAD", price: p.price, url: `${config.siteUrl}/${locale}/produit/${p.slug}` },
   };
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
@@ -45,23 +45,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         <Link href={`/${locale}`} className="hover:text-gold">Accueil</Link> / <Link href={`/${locale}/shop`} className="hover:text-gold">Boutique</Link> / <span className="text-ink dark:text-parchment font-bold">{p.name}</span>
       </nav>
       <div className="grid lg:grid-cols-2 gap-8 mt-6">
+        <ProductGallery images={p.gallery} slug={p.slug} />
         <div>
-          <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden bg-stone-100 dark:bg-stone-800">
-            <Image src={p.image} alt={p.name} fill className="object-cover" priority />
-            {p.badge && <span className="absolute top-4 start-4 bg-brick text-white text-sm font-bold px-3 py-1.5 rounded-full">{p.badge}</span>}
-          </div>
-          <div className="grid grid-cols-2 gap-3 mt-3">
-            {p.gallery.map((g, i) => (
-              <div key={i} className="relative aspect-[4/3] rounded-2xl overflow-hidden"><Image src={g} alt={`${p.name} vue ${i + 1}`} fill className="object-cover" /></div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="flex text-gold">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={15} fill={i < Math.round(p.rating) ? "currentColor" : "none"} />)}</span>
-            <span className="font-bold">{p.rating}</span><span className="text-stone-500 dark:text-taupe">({p.reviews} avis)</span>
-            <span className={`ms-auto text-xs font-bold px-2.5 py-1 rounded-full ${p.stock > 0 ? "bg-forest/10 text-forest" : "bg-brick/10 text-brick"}`}>{p.stock > 0 ? `${p.stock} en stock` : "Rupture"}</span>
-          </div>
+          <p className="eyebrow">Collection Istikbal · disponibilité à confirmer</p>
           <h1 className="font-serif text-4xl font-bold mt-3">{p.name}</h1>
           <p className="text-stone-600 dark:text-taupe mt-2 leading-relaxed">{p.desc}</p>
           <div className="flex items-baseline gap-3 mt-4">
@@ -73,7 +59,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <div className="grid grid-cols-3 gap-3 mt-6">
             {[
               { icon: Truck, t: "Livraison & Montage", s: "Partout au Maroc" },
-              { icon: ShieldCheck, t: "Garantie", s: "Jusqu'à 10 ans" },
+              { icon: ShieldCheck, t: "Garantie", s: "Conditions en magasin" },
               { icon: Banknote, t: "COD / CMI démo", s: "WhatsApp OK" },
             ].map((b) => (
               <div key={b.t} className="bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl p-3 text-center">
@@ -82,10 +68,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             ))}
           </div>
           <div className="bg-white dark:bg-night2 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 mt-4">
-            <p className="font-bold">Caractéristiques</p>
+            <p className="font-bold">Votre projet, sur mesure</p><p className="text-sm text-stone-500 mt-3">Dimensions, composition, finitions et variantes : nos conseillers vous accompagnent dans le choix du modèle adapté à votre pièce.</p>
             <dl className="grid grid-cols-2 gap-3 mt-3 text-sm">
               {Object.entries(p.specs).map(([k, v]) => (
-                <div key={k}><dt className="text-stone-500 dark:text-taupe text-xs">{k}</dt><dd className="font-semibold">{v}</dd></div>
+                <div key={k}><dt className="text-stone-500 dark:text-taupe text-xs">{k}</dt><dd className="font-semibold">{String(v)}</dd></div>
               ))}
             </dl>
           </div>

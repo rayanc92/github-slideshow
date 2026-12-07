@@ -1,7 +1,8 @@
 {
   "brand": "Istikbal Maroc",
-  "tagline": "L'art de vivre turc, l'exigence marocaine",
-  "description": "Master-franchise Istikbal Maroc — leader turc du meuble depuis 1957. Salons, chambres, tables et rangements premium à Agadir, Casablanca et dans tout le Royaume.",
+  "tagline": "Votre maison, votre style.",
+  "description": "Découvrez les collections Istikbal Maroc : salons, chambres, tables et rangements. Conseil en magasin à Agadir, Casablanca et dans le Royaume.",
+  "announcement": "Livraison partout au Maroc | Appelez-nous : +212 619 225 225",
   "phone": "+212 619 225 225",
   "whatsapp": "https://wa.me/212619225225",
   "email": "service.client@istikbal.co.ma",
@@ -9,27 +10,115 @@
   "currency": "MAD",
   "locale": "fr-MA",
   "hours": "09:30 – 21:00 · 7j/7",
-  "deliveryNote": "Livraison & Montage : nos chauffeurs-livreurs assurent la livraison dans tout le Royaume selon barème en magasin. Emport possible. Montage par monteurs spécialisés Istikbal conseillé pour garantir la garantie.",
+  "deliveryNote": "Nos équipes de chauffeurs-livreurs sont à votre disposition. Renseignez-vous auprès de votre magasin, tout est prévu (barème en magasin). Si vous préférez, vous pouvez emporter vous-même vos produits achetés. L’installation de certains meubles est une opération délicate aussi nous vous conseillons de faire appel à nos équipes de monteurs spécialisés.",
   "paymentNote": "Paiement à la livraison (COD), CMI 3D Secure (démo) ou WhatsApp Checkout. Aucune carte bancaire stockée.",
-  "socials": {
-    "facebook": "https://facebook.com/istikbalmaroc",
-    "instagram": "https://instagram.com/istikbalmaroc",
-    "tiktok": "https://tiktok.com/@istikbalmaroc",
-    "youtube": "https://youtube.com/@istikbalmaroc"
-  },
+  "legalVersion": "2026-12-07",
+  "socials": {},
   "categories": [
-    { "id": "salons", "label": "Salons", "labelAr": "صالونات", "labelEn": "Living Rooms" },
-    { "id": "chambres", "label": "Chambres à coucher", "labelAr": "غرف نوم", "labelEn": "Bedrooms" },
-    { "id": "tables", "label": "Tables & Chaises", "labelAr": "طاولات وكراسي", "labelEn": "Dining" },
-    { "id": "rangement", "label": "Rangement", "labelAr": "تخزين", "labelEn": "Storage" },
-    { "id": "matelas", "label": "Matelas & Literie", "labelAr": "مراتب", "labelEn": "Mattresses" },
-    { "id": "deco", "label": "Décoration", "labelAr": "ديكور", "labelEn": "Decor" }
+    {
+      "id": "salons-deluxe",
+      "label": "Salons Deluxe",
+      "labelAr": "صالونات فاخرة",
+      "labelEn": "Deluxe Living"
+    },
+    {
+      "id": "salons-corner",
+      "label": "Salons Corner",
+      "labelAr": "صالونات زاوية",
+      "labelEn": "Corner Sofas"
+    },
+    {
+      "id": "chambres",
+      "label": "Chambres à Coucher",
+      "labelAr": "غرف نوم",
+      "labelEn": "Bedrooms"
+    },
+    {
+      "id": "tables",
+      "label": "Salle à Manger",
+      "labelAr": "غرف طعام",
+      "labelEn": "Dining"
+    },
+    {
+      "id": "rangement",
+      "label": "Meubles TV",
+      "labelAr": "أثاث تلفاز",
+      "labelEn": "TV Units"
+    },
+    {
+      "id": "matelas",
+      "label": "Literie",
+      "labelAr": "مفروشات",
+      "labelEn": "Bedding"
+    },
+    {
+      "id": "decoration",
+      "label": "Décoration",
+      "labelAr": "ديكور",
+      "labelEn": "Accessories"
+    }
   ],
   "hero": {
-    "title": "L'art de vivre turc,",
-    "titleAccent": "l'exigence marocaine.",
-    "subtitle": "Leader turc du meuble depuis 1957 — 50+ ans d'expertise, des salons d'exception livrés et montés partout au Maroc.",
+    "title": "Votre maison,",
+    "titleAccent": "votre style.",
+    "subtitle": "Des pièces à vivre. Des matières à aimer. Une autre idée du confort.",
     "ctaPrimary": "Découvrir la collection",
-    "ctaSecondary": "Prendre rendez-vous"
-  }
+    "ctaSecondary": "Visiter le showroom d'Agadir"
+  },
+  "pillars": [
+    {
+      "title": "Livraison Partout au Maroc",
+      "desc": "Chauffeurs-livreurs Istikbal, barème en magasin, emport possible."
+    },
+    {
+      "title": "Montage par Techniciens Spécialisés",
+      "desc": "Monteurs Istikbal pour une installation en toute conformité."
+    },
+    {
+      "title": "Garantie Qualité Internationale",
+      "desc": "Découvrez les collections et leurs caractéristiques en magasin."
+    },
+    {
+      "title": "Paiement Sécurisé",
+      "desc": "COD, CMI 3D Secure (démo) ou WhatsApp. Aucune carte stockée."
+    }
+  ],
+  "testimonials": [],
+  "gallery": [
+    "/images/living-room.webp",
+    "/images/bedroom.webp",
+    "/images/dining.webp"
+  ],
+  "deliveryCities": [
+    {
+      "city": "Agadir",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    },
+    {
+      "city": "Casablanca",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    },
+    {
+      "city": "Rabat",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    },
+    {
+      "city": "Marrakech",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    },
+    {
+      "city": "Tanger",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    },
+    {
+      "city": "Fès",
+      "fee": null,
+      "delay": "À confirmer en magasin"
+    }
+  ]
 }

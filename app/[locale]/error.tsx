@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({reset}:{reset:()=>void}){return <div className="editorial-section text-center"><p className="eyebrow">UNE PAUSE INATTENDUE</p><h1 className="font-serif text-4xl mt-5">Réessayons simplement.</h1><p className="text-sm text-stone-500 mt-5">La page n’a pas pu être chargée. Votre sélection reste sur cet appareil.</p><button onClick={reset} className="border border-gold px-7 py-3 mt-8 text-sm font-bold">Réessayer</button></div>}

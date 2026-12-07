@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-07",
+  "status": "partial-research-not-live-inventory",
+  "method": "Search-index extraction of official istikbal.co.ma pages. Direct fetch returns verification challenge. No challenge bypass attempted.",
+  "officialCatalogue": {
+    "url": "https://istikbal.co.ma/ISTIKBAL_CATALOGUE_SUMMER_2025.pdf",
+    "title": "ISTIKBAL CATALOGUE SUMMER 2025",
+    "discoveredFrom": "https://istikbal.co.ma/nos-catalogues/",
+    "currentPricesVerified": false,
+    "use": "Reference discovery only; historical prices must not overwrite current product prices. PDF binary and images not retrieved."
+  },
+  "productEvidence": [
+    {
+      "name": "DETOX ULTRA MATELAS",
+      "sourceURL": "https://istikbal.co.ma/produit/detox-ultra-matelas/",
+      "priceText": "د.م. 4.490,00 – د.م. 7.490,00",
+      "priceMinMAD": 4490,
+      "priceMaxMAD": 7490,
+      "sku": "5083153",
+      "sourceExcerpt": "Hauteur du lit : 28,5 cm",
+      "heightCm": 28.5,
+      "stock": null,
+      "images": null,
+      "sizePrices": null,
+      "verification": "official-page-search-index-only-not-live"
+    },
+    {
+      "name": "DETOX PRIME MATELAS",
+      "sourceURL": "https://istikbal.co.ma/produit/detox-prime-matelas/",
+      "priceText": "د.م. 7.990,00 – د.م. 8.990,00",
+      "priceMinMAD": 7990,
+      "priceMaxMAD": 8990,
+      "sku": null,
+      "stock": null,
+      "images": null,
+      "sizePrices": null,
+      "verification": "official-page-search-index-only-not-live"
+    },
+    {
+      "name": "SELF CLEAN BODY PLUS MATELAS",
+      "sourceURL": "https://istikbal.co.ma/produit/self-clean-body-plus-matelas/",
+      "priceText": "د.م. 3.190,00 – د.م. 7.990,00",
+      "priceMinMAD": 3190,
+      "priceMaxMAD": 7990,
+      "sku": "5070703",
+      "stock": null,
+      "images": null,
+      "sizePrices": null,
+      "verification": "official-page-search-index-only-not-live"
+    },
+    {
+      "name": "MATELAS WOOL ULTRA",
+      "sourceURL": "https://istikbal.co.ma/produit/matelas-wool-ultra/",
+      "priceText": "د.م. 4.490,00 – د.م. 6.490,00",
+      "priceMinMAD": 4490,
+      "priceMaxMAD": 6490,
+      "sku": null,
+      "stock": null,
+      "images": null,
+      "sizePrices": null,
+      "verification": "official-page-search-index-only-not-live",
+      "conflictWithLocalData": "Existing local Clima Wool Prime entry uses this range; source title is WOOL ULTRA. Do not automatically map to Prime."
+    }
+  ],
+  "importPolicy": "Evidence only, not imported into storefront. Missing official images, variant prices and stock remain null. Do not fabricate images or infer per-size prices from ranges.",
+  "connectorCheck": {
+    "wordpress": "Connected site is not istikbal.co.ma. No content read beyond post-type metadata and no changes made."
+  }
+}

@@ -14,11 +14,11 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div>
           <p className="font-bold text-sm tracking-widest uppercase mb-3">Boutique</p>
           <ul className="space-y-2 text-sm text-taupe">
-            <li><Link href={`/${locale}/shop?cat=salons`} className="hover:text-goldlight">Salons</Link></li>
+            <li><Link href={`/${locale}/shop?cat=salons-deluxe`} className="hover:text-goldlight">Salons</Link></li>
             <li><Link href={`/${locale}/shop?cat=chambres`} className="hover:text-goldlight">Chambres</Link></li>
             <li><Link href={`/${locale}/shop?cat=tables`} className="hover:text-goldlight">Tables & Chaises</Link></li>
             <li><Link href={`/${locale}/shop?cat=rangement`} className="hover:text-goldlight">Rangement</Link></li>
-            <li><Link href={`/${locale}/shop?promo=1`} className="hover:text-goldlight">Promotions</Link></li>
+            <li><Link href={`/${locale}/compare`} className="hover:text-goldlight">Comparer mes pièces</Link></li><li><Link href={`/${locale}/mes-demandes`} className="hover:text-goldlight">Mes demandes</Link></li><li><Link href={`/${locale}/shop?promo=1`} className="hover:text-goldlight">Promotions</Link></li>
           </ul>
         </div>
         <div>
@@ -43,6 +43,6 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="border-t border-stone-800 py-4 text-center text-xs text-taupe px-4">
         © 2026 Istikbal Maroc — Groupe MFIN · Paiement COD / CMI 3D Secure (démo) / WhatsApp · Aucune carte stockée · {config.deliveryNote}
       </div>
-    </footer>
+    <div className="max-w-7xl mx-auto px-4 py-4 flex gap-5 text-xs"><Link href={`/${locale}/conditions-generales-de-vente`}>CGV</Link><Link href={`/${locale}/politique-de-confidentialite`}>Confidentialité</Link></div></footer>
   );
 }

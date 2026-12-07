@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center"><p className="eyebrow">ISTIKBAL MAROC · 404</p><h1 className="font-serif text-4xl md:text-6xl mt-5">Un autre chemin vers chez vous.</h1><p className="text-stone-500 text-sm mt-5">Cette page n’existe pas ou n’est plus disponible.</p><Link href="/fr/shop" className="bg-ink text-cream dark:bg-parchment dark:text-ink px-7 py-4 mt-8 text-sm font-bold">Découvrir la collection</Link></main>}
